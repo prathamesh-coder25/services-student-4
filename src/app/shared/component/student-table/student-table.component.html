@@ -1,0 +1,46 @@
+
+<div class="card">
+    <div class="card-body table-responsive">
+        <table class="table table-bordered m-0" *ngIf="studentsArr.length > 0 else noStudents">
+   <thead>
+     <tr>
+        <th>Sr No</th>
+        <th>Full Name</th>
+        <th>Email</th>
+        <th>Contact</th>
+        <th>Is Active</th>
+        <th>Edit</th>
+        <th>Remove</th>
+    </tr>
+   </thead>
+
+   <tbody>
+    <tr *ngFor="let std of studentsArr; let i = index">
+        <td>{{i+1}}</td>
+        <td>{{std.fname}} {{std.lname}}</td>
+        <td>{{std.email}}</td>
+        <td>{{std.contact}}</td>
+        <td>{{std.isActive ? 'Yes': 'No'}}</td>
+        <td class="text-center">
+            <button
+            (click)="onEdit(std)"
+             mat-mini-fab color="primary">
+                <mat-icon>edit</mat-icon>
+            </button>
+        </td>
+        <td class="text-center">
+            <button (click)="onRemove(std.stdId)"  mat-mini-fab color="warn">
+                <mat-icon>delete</mat-icon>
+            </button>
+        </td>
+    </tr>
+   </tbody>
+</table>
+    </div>
+</div>
+
+<ng-template #noStudents>
+<p class="alert alert-info">
+    No Students !!!
+</p>
+</ng-template>
